@@ -34,6 +34,7 @@ There is also an experimental [A/V sync module](hal-patch/README.md) (in Chinese
 
 1. Download `HomePodLink-<version>.apk` from [Releases](https://github.com/kev1nweng/HomePodLink/releases) and install it, open it once and allow local network access.
 2. To cast, install `HomePodLink-Vector-<version>.apk`, enable it in Vector with System UI and System Framework in its scope, then reboot.
+3. For video in sync, check whether the [A/V sync module](hal-patch/README.md) supports your system build.
 
 > The app and the module must be signed with the same key, or the module rejects the app's requests: take both from Releases, or build both yourself.
 

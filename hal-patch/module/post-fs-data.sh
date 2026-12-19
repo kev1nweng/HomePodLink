@@ -4,6 +4,7 @@
 # 原库哈希不符（例如系统更新后）时不挂载。
 MODDIR=${0%/*}
 . $MODDIR/common.sh
+mkdir -p $STATE
 [ -f $STATE/disable ] && { log "skip: disabled"; exit 0; }
 if [ -f $STATE/pending ]; then
     rm -f $STATE/pending; touch $STATE/disable; sync

@@ -34,6 +34,7 @@
 
 1. 从 [Releases](https://github.com/kev1nweng/HomePodLink/releases) 下载 `HomePodLink-<版本>.apk` 并安装，打开一次并允许访问本地网络。
 2. 需要投放时，再安装 `HomePodLink-Vector-<版本>.apk`，在 Vector 中启用，作用域选“系统界面”和“系统框架”，然后重启手机。
+3. 想让视频音画同步，再看[音画同步模块](hal-patch/README.md)是否支持你的系统。
 
 > App 和模块必须用同一个密钥签名，否则模块会拒绝 App 的请求：请都从 Releases 下载，或都自己构建。
 
