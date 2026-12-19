@@ -1,0 +1,18 @@
+.gradle/
+.kotlin/
+.idea/
+*.iml
+.DS_Store
+build/
+local.properties
+
+# 签名密钥
+keystore.properties
+*.jks
+*.keystore
+
+# 安装包，以及不能再分发的厂商音频库
+*.apk
+*.aab
+*.so
+*.zip

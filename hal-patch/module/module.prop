@@ -1,0 +1,6 @@
+id=homepodlink_avsync
+name=HomePod 控制 · 音画同步
+version=0.1.0
+versionCode=1
+author=HomePodLink
+description=投放手机声音时，让播放器知道 HomePod 的延迟并推迟画面。只匹配当前系统版本的音频库；异常时自动停用。手动停用：touch /data/adb/homepodlink_avsync/disable

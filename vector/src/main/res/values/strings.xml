@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">HomePod 控制 · 系统集成</string>
+    <string name="description">让系统媒体卡片显示 HomePod 的名称，而不是“本机”。作用域只需选择“系统界面”。</string>
+</resources>

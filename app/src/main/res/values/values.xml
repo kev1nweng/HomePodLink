@@ -1,0 +1,6 @@
+<resources>
+    <color name="icon_bg">#1B1B1F</color>
+    <style name="Theme.HomePodLink" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
