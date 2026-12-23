@@ -39,7 +39,7 @@ final class VolumeKeys {
         state = field(record, "mPlaybackState");
     }
 
-    static void install(XposedModule module, ClassLoader loader) throws ReflectiveOperationException {
+    static VolumeKeys install(XposedModule module, ClassLoader loader) throws ReflectiveOperationException {
         Class<?> service = loader.loadClass("com.android.server.media.MediaSessionService");
         Class<?> manager = loader.loadClass("com.android.server.media.MediaSessionService$SessionManagerImpl");
         Class<?> record = loader.loadClass("com.android.server.media.MediaSessionRecord");
@@ -80,21 +80,29 @@ final class VolumeKeys {
             return chain.proceed();
         });
         Log.i(TAG, "installed");
+        return keys;
     }
 
     /** 正在投放的 HomePodLink 会话；没有投放或正在通话时返回 null。 */
     private Object castSession(Object service) throws ReflectiveOperationException {
-        for (Object r : (List<?>) sessions.get(stack.get(user.get(service)))) {
-            if (record.isInstance(r) && APP.equals(packageName.invoke(r)) && casting((PlaybackState) state.get(r))) {
-                return ((AudioManager) audio.get(service)).getMode() == AudioManager.MODE_NORMAL ? r : null;
-            }
-        }
-        return null;
+        Object r = flagged(service, ".CASTING");
+        return r != null && ((AudioManager) audio.get(service)).getMode() == AudioManager.MODE_NORMAL ? r : null;
     }
 
-    private static boolean casting(PlaybackState state) {
-        Bundle extras = state == null ? null : state.getExtras();
-        return extras != null && extras.getBoolean(APP + ".CASTING");
+    /** 手机声音是否正在投放，与“音量键”设置无关。不获取媒体会话的锁，可在音频焦点的锁内调用。 */
+    boolean capturing(Object service) throws ReflectiveOperationException {
+        return flagged(service, ".CAPTURING") != null;
+    }
+
+    private Object flagged(Object service, String flag) throws ReflectiveOperationException {
+        // 先复制再遍历：调用方不一定持有会话列表的锁。
+        for (Object r : ((List<?>) sessions.get(stack.get(user.get(service)))).toArray()) {
+            if (!record.isInstance(r) || !APP.equals(packageName.invoke(r))) continue;
+            PlaybackState playback = (PlaybackState) state.get(r);
+            Bundle extras = playback == null ? null : playback.getExtras();
+            if (extras != null && extras.getBoolean(APP + flag)) return r;
+        }
+        return null;
     }
 
     private static Field field(Class<?> type, String name) throws NoSuchFieldException {

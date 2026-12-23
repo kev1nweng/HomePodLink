@@ -20,6 +20,7 @@
 - HomePod 出现在系统“媒体输出”列表中，选中就投放，选回本机就停止
 - HomePod 出现在 Apple Music 自己的投放列表中（实验性）
 - 投放期间，音量键在任何 App 里都调节 HomePod
+- 投放期间，手机上的通知声不会压低 HomePod 的音量
 - 没有常驻通知
 
 另有实验性的[音画同步模块](hal-patch/README.md)，让视频画面配合投放延迟，目前只支持一个系统版本。
@@ -72,6 +73,7 @@ core/build/install/core/bin/core <HomePod IP> 7000 cast <秒> <音量 0-100> [si
   - `Capture`：在系统界面中采集媒体声音，通过管道交给 App。
   - `Routes`：把 HomePod 加进系统“媒体输出”列表。
   - `VolumeKeys`：在系统框架中把投放期间的音量键交给 HomePod。
+  - `Ducking`：在系统框架中避免通知压低投放的声音。
   - `KeepAlive`：由系统界面绑定 App 的服务来保活。
 - `hal-patch/`：音画同步补丁。
 

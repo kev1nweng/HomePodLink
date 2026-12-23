@@ -427,8 +427,11 @@ class DeviceController(
                     p.positionNow(), if (p.state == PlayState.PLAYING) p.rate else 0f,
                 )
                 .setActions(actions(p))
-                // Vector 模块据此在投放期间把音量键交给本会话。
-                .setExtras(Bundle().apply { putBoolean("io.github.kev1nweng.homepodlink.CASTING", casting && settings.flow.value.volumeKeys) })
+                // Vector 模块据此在投放期间把音量键交给本会话，并避免通知压低投放的声音。
+                .setExtras(Bundle().apply {
+                    putBoolean("io.github.kev1nweng.homepodlink.CASTING", casting && settings.flow.value.volumeKeys)
+                    putBoolean("io.github.kev1nweng.homepodlink.CAPTURING", casting)
+                })
                 .build(),
         )
         session.isActive = true

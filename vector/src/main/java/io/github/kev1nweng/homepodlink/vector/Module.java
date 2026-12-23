@@ -61,10 +61,17 @@ public final class Module extends XposedModule {
 
     @Override
     public void onSystemServerStarting(SystemServerStartingParam param) {
+        VolumeKeys keys;
         try {
-            VolumeKeys.install(this, param.getClassLoader());
+            keys = VolumeKeys.install(this, param.getClassLoader());
         } catch (Throwable error) {
             log(Log.ERROR, TAG, "volume keys not installed", error);
+            return;
+        }
+        try {
+            Ducking.install(this, param.getClassLoader(), keys);
+        } catch (Throwable error) {
+            log(Log.ERROR, TAG, "ducking not installed", error);
         }
     }
 
