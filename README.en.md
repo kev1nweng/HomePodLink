@@ -21,6 +21,7 @@ With the Vector module:
 - Lists the HomePod in Apple Music's own cast menu (experimental)
 - While casting, the volume keys control the HomePod in every app
 - While casting, notification sounds on the phone do not lower the HomePod's volume
+- Stays connected to the HomePod while a VPN is on, with nothing to set up in the VPN app
 - No permanent notification
 
 There is also an experimental [A/V sync module](hal-patch/README.md) (in Chinese) that delays video to match the casting latency. It supports a single system build for now.
@@ -74,6 +75,7 @@ core/build/install/core/bin/core <HomePod IP> 7000 cast <seconds> <volume 0-100>
   - `Routes` adds the HomePod to the system media output switcher.
   - `VolumeKeys` hands the volume keys to the HomePod while casting, from the system framework.
   - `Ducking` keeps notifications from lowering the cast audio, from the system framework.
+  - `VpnBypass` keeps VPNs from taking over HomePodLink, from the system framework. Other apps are unaffected.
   - `KeepAlive` keeps the app running by binding its service from System UI.
 - `hal-patch/`: the A/V sync patch.
 

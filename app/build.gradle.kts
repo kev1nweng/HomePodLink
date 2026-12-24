@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.kev1nweng.homepodlink"
         minSdk = 34
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
     }
     buildFeatures { compose = true }
     keystore?.let { k ->

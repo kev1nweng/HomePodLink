@@ -61,6 +61,11 @@ public final class Module extends XposedModule {
 
     @Override
     public void onSystemServerStarting(SystemServerStartingParam param) {
+        try {
+            VpnBypass.install(this, param.getClassLoader());
+        } catch (Throwable error) {
+            log(Log.ERROR, TAG, "vpn bypass not installed", error);
+        }
         VolumeKeys keys;
         try {
             keys = VolumeKeys.install(this, param.getClassLoader());
